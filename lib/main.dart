@@ -1,122 +1,193 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:microvibe/core/utils/app_info_utils.dart';
+import 'package:microvibe/core/utils/toast_utils.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+import 'app/theme/app_theme.dart';
+import 'app/theme/theme_manager.dart';
+import 'app/router/mobile_router.dart';
+import 'app/router/desktop_router.dart';
+import 'core/utils/logger_utils.dart';
+import 'core/utils/platform_utils.dart';
+import 'core/utils/deep_link_utils.dart';
+import 'core/services/deep_link_service.dart';
+import 'package:media_kit/media_kit.dart';
+import 'package:timeago/timeago.dart' as timeago;
+import 'dart:ui';
+import 'package:microvibe/core/di/injection.dart';
+import 'package:microvibe/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:microvibe/features/notification/presentation/bloc/notification_bloc.dart';
+import 'package:responsive_framework/responsive_framework.dart';
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+// Web 端不可用的 native 库，条件导入
+import 'package:window_manager/window_manager.dart'
+    if (dart.library.html) 'package:microvibe/core/stubs/window_manager_stub.dart';
+import 'dart:io'
+    if (dart.library.html) 'package:microvibe/core/stubs/io_stub.dart';
 
-  // This widget is the root of your application.
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
-    );
+void main(List<String> args) async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // 1. Single Instance Check (Windows)
+  if (PlatformUtils.isWindows) {
+    if (await DeepLinkUtils.shouldExitSecondInstance(args)) {
+      exit(0);
+    }
   }
-}
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+  // 2. Media Kit Initialization
+  MediaKit.ensureInitialized();
 
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
+  // 3. Timeago Locale Configuration
+  timeago.setLocaleMessages('zh_CN', timeago.ZhCnMessages());
 
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
+  // 3. Desktop Window Initialization
+  if (PlatformUtils.isDesktop) {
+    await windowManager.ensureInitialized();
+    WindowOptions windowOptions = const WindowOptions(
+      size: Size(1280, 720),
+      minimumSize: Size(800, 600),
+      center: true,
+      backgroundColor: Colors.transparent,
+      skipTaskbar: false,
+      titleBarStyle: TitleBarStyle.normal,
+    );
+    windowManager.waitUntilReadyToShow(windowOptions, () async {
+      await windowManager.show();
+      await windowManager.focus();
     });
   }
 
+  // 4. Dependencies & Services
+  await configureDependencies();
+
+  // 5. App Services Initialization
+  getIt<DeepLinkService>().initialize();
+
+  // 6. System & Storage Initialization
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      systemNavigationBarColor: Colors.transparent,
+    ),
+  );
+
+  final prefs = await SharedPreferences.getInstance();
+  await AppInfoUtils.initialize();
+
+  LoggerUtils.i('MicroVibe App starting...');
+  runApp(MyApp(prefs: prefs));
+}
+
+class MyApp extends StatelessWidget {
+  final SharedPreferences prefs;
+
+  const MyApp({super.key, required this.prefs});
+
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => ThemeCubit(prefs)),
+        BlocProvider(
+          create: (context) =>
+              getIt<AuthBloc>()..add(const AuthEvent.appStarted()),
         ),
+        BlocProvider(create: (context) => getIt<NotificationBloc>()),
+      ],
+      child: ScreenUtilInit(
+        designSize: PlatformUtils.isMobile
+            ? const Size(402, 874)
+            : const Size(1440, 900), // 为桌面/Web端使用更大的参考尺寸
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (context, child) {
+          return BlocListener<AuthBloc, AuthState>(
+            listenWhen: (prev, curr) {
+              // 只在认证状态切换时触发，避免用户资料更新（如改简介、昵称）也重连 socket
+              final wasAuth = prev.maybeWhen(
+                authenticated: (_) => true,
+                orElse: () => false,
+              );
+              final isAuth = curr.maybeWhen(
+                authenticated: (_) => true,
+                orElse: () => false,
+              );
+              return wasAuth != isAuth;
+            },
+            listener: (context, state) {
+              state.maybeWhen(
+                authenticated: (_) {
+                  context.read<NotificationBloc>().add(
+                    const NotificationEvent.startWatching(),
+                  );
+                },
+                unauthenticated: (_) {
+                  context.read<NotificationBloc>().add(
+                    const NotificationEvent.stopWatching(),
+                  );
+                },
+                orElse: () {},
+              );
+            },
+            child: BlocBuilder<ThemeCubit, ThemeMode>(
+              builder: (context, themeMode) {
+                return MaterialApp.router(
+                  title: 'MicroVibe',
+                  debugShowCheckedModeBanner: false,
+                  theme: AppTheme.lightTheme,
+                  darkTheme: AppTheme.darkTheme,
+                  themeMode: themeMode,
+                  scrollBehavior: AppScrollBehavior(),
+                  routerConfig: PlatformUtils.isMobile
+                      ? MobileRouter.router
+                      : DesktopRouter.router,
+                  builder: (context, child) {
+                    return ResponsiveBreakpoints.builder(
+                      child: Builder(
+                        builder: (context) {
+                          return Overlay(
+                            initialEntries: [
+                              OverlayEntry(
+                                builder: (ctx) {
+                                  ToastUtils.init(ctx);
+                                  return child ?? const SizedBox.shrink();
+                                },
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                      breakpoints: [
+                        const Breakpoint(start: 0, end: 450, name: MOBILE),
+                        const Breakpoint(start: 451, end: 900, name: TABLET),
+                        const Breakpoint(start: 901, end: 1920, name: DESKTOP),
+                        const Breakpoint(
+                          start: 1921,
+                          end: double.infinity,
+                          name: '4K',
+                        ),
+                      ],
+                    );
+                  },
+                );
+              },
+            ),
+          );
+        },
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
     );
   }
+}
+
+class AppScrollBehavior extends MaterialScrollBehavior {
+  @override
+  Set<PointerDeviceKind> get dragDevices => {
+    PointerDeviceKind.touch,
+    PointerDeviceKind.mouse,
+    PointerDeviceKind.trackpad,
+  };
 }
