@@ -11,7 +11,6 @@ import 'package:microvibe/features/message/presentation/bloc/messages_bloc.dart'
 import 'package:microvibe/features/message/presentation/bloc/messages_event.dart';
 import 'package:microvibe/features/message/presentation/bloc/messages_state.dart';
 import 'package:microvibe/features/notification/domain/entities/notification_entity.dart';
-import 'package:microvibe/features/video/presentation/bloc/video_action_signals.dart';
 import 'package:microvibe/features/video/presentation/bloc/video_feed_bloc.dart';
 import 'package:microvibe/shared/widgets/cards/user_avatar.dart';
 import 'package:remixicon/remixicon.dart';
@@ -454,7 +453,6 @@ class _InteractionItem extends StatelessWidget {
   void _handleTap(BuildContext context) {
     if (notification.videoId == null) return;
     final bloc = getIt<VideoFeedBloc>()
-      ..feedType = VideoFeedType.detail
       ..add(VideoFeedEvent.loadSingleVideo(videoId: notification.videoId!));
     context.pushNamed(
       RoutePaths.videoDetail.name,

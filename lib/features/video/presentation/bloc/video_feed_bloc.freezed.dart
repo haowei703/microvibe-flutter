@@ -55,15 +55,14 @@ extension VideoFeedEventPatterns on VideoFeedEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _LoadVideos value)?  loadVideos,TResult Function( _LoadSingleVideo value)?  loadSingleVideo,TResult Function( _LoadWithVideos value)?  loadWithVideos,TResult Function( _VideoActionFired value)?  videoActionFired,TResult Function( _InitialStateRequest value)?  initialStateRequest,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _LoadVideos value)?  loadVideos,TResult Function( _LoadSingleVideo value)?  loadSingleVideo,TResult Function( _LoadWithVideos value)?  loadWithVideos,TResult Function( _VideoActionFired value)?  videoActionFired,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _LoadVideos() when loadVideos != null:
 return loadVideos(_that);case _LoadSingleVideo() when loadSingleVideo != null:
 return loadSingleVideo(_that);case _LoadWithVideos() when loadWithVideos != null:
 return loadWithVideos(_that);case _VideoActionFired() when videoActionFired != null:
-return videoActionFired(_that);case _InitialStateRequest() when initialStateRequest != null:
-return initialStateRequest(_that);case _:
+return videoActionFired(_that);case _:
   return orElse();
 
 }
@@ -81,15 +80,14 @@ return initialStateRequest(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _LoadVideos value)  loadVideos,required TResult Function( _LoadSingleVideo value)  loadSingleVideo,required TResult Function( _LoadWithVideos value)  loadWithVideos,required TResult Function( _VideoActionFired value)  videoActionFired,required TResult Function( _InitialStateRequest value)  initialStateRequest,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _LoadVideos value)  loadVideos,required TResult Function( _LoadSingleVideo value)  loadSingleVideo,required TResult Function( _LoadWithVideos value)  loadWithVideos,required TResult Function( _VideoActionFired value)  videoActionFired,}){
 final _that = this;
 switch (_that) {
 case _LoadVideos():
 return loadVideos(_that);case _LoadSingleVideo():
 return loadSingleVideo(_that);case _LoadWithVideos():
 return loadWithVideos(_that);case _VideoActionFired():
-return videoActionFired(_that);case _InitialStateRequest():
-return initialStateRequest(_that);}
+return videoActionFired(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -103,15 +101,14 @@ return initialStateRequest(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _LoadVideos value)?  loadVideos,TResult? Function( _LoadSingleVideo value)?  loadSingleVideo,TResult? Function( _LoadWithVideos value)?  loadWithVideos,TResult? Function( _VideoActionFired value)?  videoActionFired,TResult? Function( _InitialStateRequest value)?  initialStateRequest,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _LoadVideos value)?  loadVideos,TResult? Function( _LoadSingleVideo value)?  loadSingleVideo,TResult? Function( _LoadWithVideos value)?  loadWithVideos,TResult? Function( _VideoActionFired value)?  videoActionFired,}){
 final _that = this;
 switch (_that) {
 case _LoadVideos() when loadVideos != null:
 return loadVideos(_that);case _LoadSingleVideo() when loadSingleVideo != null:
 return loadSingleVideo(_that);case _LoadWithVideos() when loadWithVideos != null:
 return loadWithVideos(_that);case _VideoActionFired() when videoActionFired != null:
-return videoActionFired(_that);case _InitialStateRequest() when initialStateRequest != null:
-return initialStateRequest(_that);case _:
+return videoActionFired(_that);case _:
   return null;
 
 }
@@ -128,14 +125,13 @@ return initialStateRequest(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( RefreshType refreshType,  VideoFeedType type,  int userId,  String? keyword)?  loadVideos,TResult Function( int videoId)?  loadSingleVideo,TResult Function( List<VideoEntity> videos)?  loadWithVideos,TResult Function( VideoActionSignal signal)?  videoActionFired,TResult Function( VideoActionSignal signal)?  initialStateRequest,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( RefreshType refreshType,  VideoFeedType type,  int userId,  String? keyword)?  loadVideos,TResult Function( int videoId)?  loadSingleVideo,TResult Function( List<VideoEntity> videos)?  loadWithVideos,TResult Function( VideoActionSignal signal)?  videoActionFired,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LoadVideos() when loadVideos != null:
 return loadVideos(_that.refreshType,_that.type,_that.userId,_that.keyword);case _LoadSingleVideo() when loadSingleVideo != null:
 return loadSingleVideo(_that.videoId);case _LoadWithVideos() when loadWithVideos != null:
 return loadWithVideos(_that.videos);case _VideoActionFired() when videoActionFired != null:
-return videoActionFired(_that.signal);case _InitialStateRequest() when initialStateRequest != null:
-return initialStateRequest(_that.signal);case _:
+return videoActionFired(_that.signal);case _:
   return orElse();
 
 }
@@ -153,14 +149,13 @@ return initialStateRequest(_that.signal);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( RefreshType refreshType,  VideoFeedType type,  int userId,  String? keyword)  loadVideos,required TResult Function( int videoId)  loadSingleVideo,required TResult Function( List<VideoEntity> videos)  loadWithVideos,required TResult Function( VideoActionSignal signal)  videoActionFired,required TResult Function( VideoActionSignal signal)  initialStateRequest,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( RefreshType refreshType,  VideoFeedType type,  int userId,  String? keyword)  loadVideos,required TResult Function( int videoId)  loadSingleVideo,required TResult Function( List<VideoEntity> videos)  loadWithVideos,required TResult Function( VideoActionSignal signal)  videoActionFired,}) {final _that = this;
 switch (_that) {
 case _LoadVideos():
 return loadVideos(_that.refreshType,_that.type,_that.userId,_that.keyword);case _LoadSingleVideo():
 return loadSingleVideo(_that.videoId);case _LoadWithVideos():
 return loadWithVideos(_that.videos);case _VideoActionFired():
-return videoActionFired(_that.signal);case _InitialStateRequest():
-return initialStateRequest(_that.signal);}
+return videoActionFired(_that.signal);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -174,14 +169,13 @@ return initialStateRequest(_that.signal);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( RefreshType refreshType,  VideoFeedType type,  int userId,  String? keyword)?  loadVideos,TResult? Function( int videoId)?  loadSingleVideo,TResult? Function( List<VideoEntity> videos)?  loadWithVideos,TResult? Function( VideoActionSignal signal)?  videoActionFired,TResult? Function( VideoActionSignal signal)?  initialStateRequest,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( RefreshType refreshType,  VideoFeedType type,  int userId,  String? keyword)?  loadVideos,TResult? Function( int videoId)?  loadSingleVideo,TResult? Function( List<VideoEntity> videos)?  loadWithVideos,TResult? Function( VideoActionSignal signal)?  videoActionFired,}) {final _that = this;
 switch (_that) {
 case _LoadVideos() when loadVideos != null:
 return loadVideos(_that.refreshType,_that.type,_that.userId,_that.keyword);case _LoadSingleVideo() when loadSingleVideo != null:
 return loadSingleVideo(_that.videoId);case _LoadWithVideos() when loadWithVideos != null:
 return loadWithVideos(_that.videos);case _VideoActionFired() when videoActionFired != null:
-return videoActionFired(_that.signal);case _InitialStateRequest() when initialStateRequest != null:
-return initialStateRequest(_that.signal);case _:
+return videoActionFired(_that.signal);case _:
   return null;
 
 }
@@ -457,72 +451,6 @@ class __$VideoActionFiredCopyWithImpl<$Res>
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? signal = null,}) {
   return _then(_VideoActionFired(
-null == signal ? _self.signal : signal // ignore: cast_nullable_to_non_nullable
-as VideoActionSignal,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-
-class _InitialStateRequest implements VideoFeedEvent {
-  const _InitialStateRequest(this.signal);
-  
-
- final  VideoActionSignal signal;
-
-/// Create a copy of VideoFeedEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$InitialStateRequestCopyWith<_InitialStateRequest> get copyWith => __$InitialStateRequestCopyWithImpl<_InitialStateRequest>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InitialStateRequest&&(identical(other.signal, signal) || other.signal == signal));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,signal);
-
-@override
-String toString() {
-  return 'VideoFeedEvent.initialStateRequest(signal: $signal)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$InitialStateRequestCopyWith<$Res> implements $VideoFeedEventCopyWith<$Res> {
-  factory _$InitialStateRequestCopyWith(_InitialStateRequest value, $Res Function(_InitialStateRequest) _then) = __$InitialStateRequestCopyWithImpl;
-@useResult
-$Res call({
- VideoActionSignal signal
-});
-
-
-
-
-}
-/// @nodoc
-class __$InitialStateRequestCopyWithImpl<$Res>
-    implements _$InitialStateRequestCopyWith<$Res> {
-  __$InitialStateRequestCopyWithImpl(this._self, this._then);
-
-  final _InitialStateRequest _self;
-  final $Res Function(_InitialStateRequest) _then;
-
-/// Create a copy of VideoFeedEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? signal = null,}) {
-  return _then(_InitialStateRequest(
 null == signal ? _self.signal : signal // ignore: cast_nullable_to_non_nullable
 as VideoActionSignal,
   ));

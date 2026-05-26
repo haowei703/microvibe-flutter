@@ -12,7 +12,6 @@ import 'package:microvibe/features/video/presentation/widgets/video_player_item.
 import 'package:microvibe/shared/widgets/animations/loading_animation.dart';
 import 'package:microvibe/shared/widgets/errors/network_error_placeholder.dart';
 import 'package:microvibe/shared/widgets/loaders/refresh_header.dart';
-import 'package:microvibe/shared/widgets/scroll/page_bouncing_physics.dart';
 import 'package:microvibe/core/utils/toast_utils.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
@@ -160,9 +159,7 @@ class _VideoFeedViewState extends State<_VideoFeedView> {
               _itemHeight = constraints.maxHeight;
               Widget listView = PagedListView<int, VideoEntity>(
                 padding: EdgeInsets.zero,
-                physics: widget.refreshController != null
-                    ? const PageBouncingScrollPhysics()
-                    : const PageScrollPhysics(),
+                physics: const PageScrollPhysics(),
                 scrollController: _scrollController,
                 state: state,
                 itemExtent: _itemHeight,
@@ -189,7 +186,8 @@ class _VideoFeedViewState extends State<_VideoFeedView> {
                           context.read<VideoActionBloc>().add(
                             VideoActionEvent.likeVideo(
                               video.id,
-                              feedType: widget.type,
+                              isLiked: video.isLiked,
+                              likeCount: video.likeCount,
                             ),
                           );
                         },
@@ -197,7 +195,7 @@ class _VideoFeedViewState extends State<_VideoFeedView> {
                           context.read<VideoActionBloc>().add(
                             VideoActionEvent.followUser(
                               video.userId,
-                              feedType: widget.type,
+                              isFollowing: video.isFollowing,
                             ),
                           );
                         },
@@ -205,7 +203,8 @@ class _VideoFeedViewState extends State<_VideoFeedView> {
                           context.read<VideoActionBloc>().add(
                             VideoActionEvent.favoriteVideo(
                               video.id,
-                              feedType: widget.type,
+                              isFavorited: video.isFavorited,
+                              favoriteCount: video.favoriteCount,
                             ),
                           );
                         },

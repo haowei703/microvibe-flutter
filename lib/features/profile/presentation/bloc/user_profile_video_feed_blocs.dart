@@ -1,5 +1,4 @@
 import 'package:injectable/injectable.dart';
-import 'package:microvibe/features/video/presentation/bloc/video_action_signals.dart';
 import 'package:microvibe/features/video/presentation/bloc/video_feed_bloc.dart';
 
 /// 用户主页"作品"tab 的 VideoFeedBloc
@@ -16,9 +15,7 @@ class UserProfileMeVideoFeedBloc extends VideoFeedBloc {
     required super.searchVideosUseCase,
     required super.getVideoDetailUseCase,
     required super.videoActionBus,
-  }) {
-    feedType = VideoFeedType.me;
-  }
+  });
 }
 
 /// 用户主页"收藏"tab 的 VideoFeedBloc
@@ -35,9 +32,7 @@ class UserProfileFavoritesVideoFeedBloc extends VideoFeedBloc {
     required super.searchVideosUseCase,
     required super.getVideoDetailUseCase,
     required super.videoActionBus,
-  }) {
-    feedType = VideoFeedType.favorites;
-  }
+  });
 }
 
 /// 用户主页"喜欢"tab 的 VideoFeedBloc
@@ -54,7 +49,5 @@ class UserProfileLikesVideoFeedBloc extends VideoFeedBloc {
     required super.searchVideosUseCase,
     required super.getVideoDetailUseCase,
     required super.videoActionBus,
-  }) {
-    feedType = VideoFeedType.likes;
-  }
+  });
 }

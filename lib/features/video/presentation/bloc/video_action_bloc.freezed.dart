@@ -55,16 +55,13 @@ extension VideoActionEventPatterns on VideoActionEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _LikeVideo value)?  likeVideo,TResult Function( _FollowUser value)?  followUser,TResult Function( _FavoriteVideo value)?  favoriteVideo,TResult Function( _InternalExecuteLike value)?  internalExecuteLike,TResult Function( _InternalExecuteFollow value)?  internalExecuteFollow,TResult Function( _InternalExecuteFavorite value)?  internalExecuteFavorite,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _LikeVideo value)?  likeVideo,TResult Function( _FollowUser value)?  followUser,TResult Function( _FavoriteVideo value)?  favoriteVideo,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _LikeVideo() when likeVideo != null:
 return likeVideo(_that);case _FollowUser() when followUser != null:
 return followUser(_that);case _FavoriteVideo() when favoriteVideo != null:
-return favoriteVideo(_that);case _InternalExecuteLike() when internalExecuteLike != null:
-return internalExecuteLike(_that);case _InternalExecuteFollow() when internalExecuteFollow != null:
-return internalExecuteFollow(_that);case _InternalExecuteFavorite() when internalExecuteFavorite != null:
-return internalExecuteFavorite(_that);case _:
+return favoriteVideo(_that);case _:
   return orElse();
 
 }
@@ -82,16 +79,13 @@ return internalExecuteFavorite(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _LikeVideo value)  likeVideo,required TResult Function( _FollowUser value)  followUser,required TResult Function( _FavoriteVideo value)  favoriteVideo,required TResult Function( _InternalExecuteLike value)  internalExecuteLike,required TResult Function( _InternalExecuteFollow value)  internalExecuteFollow,required TResult Function( _InternalExecuteFavorite value)  internalExecuteFavorite,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _LikeVideo value)  likeVideo,required TResult Function( _FollowUser value)  followUser,required TResult Function( _FavoriteVideo value)  favoriteVideo,}){
 final _that = this;
 switch (_that) {
 case _LikeVideo():
 return likeVideo(_that);case _FollowUser():
 return followUser(_that);case _FavoriteVideo():
-return favoriteVideo(_that);case _InternalExecuteLike():
-return internalExecuteLike(_that);case _InternalExecuteFollow():
-return internalExecuteFollow(_that);case _InternalExecuteFavorite():
-return internalExecuteFavorite(_that);}
+return favoriteVideo(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -105,16 +99,13 @@ return internalExecuteFavorite(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _LikeVideo value)?  likeVideo,TResult? Function( _FollowUser value)?  followUser,TResult? Function( _FavoriteVideo value)?  favoriteVideo,TResult? Function( _InternalExecuteLike value)?  internalExecuteLike,TResult? Function( _InternalExecuteFollow value)?  internalExecuteFollow,TResult? Function( _InternalExecuteFavorite value)?  internalExecuteFavorite,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _LikeVideo value)?  likeVideo,TResult? Function( _FollowUser value)?  followUser,TResult? Function( _FavoriteVideo value)?  favoriteVideo,}){
 final _that = this;
 switch (_that) {
 case _LikeVideo() when likeVideo != null:
 return likeVideo(_that);case _FollowUser() when followUser != null:
 return followUser(_that);case _FavoriteVideo() when favoriteVideo != null:
-return favoriteVideo(_that);case _InternalExecuteLike() when internalExecuteLike != null:
-return internalExecuteLike(_that);case _InternalExecuteFollow() when internalExecuteFollow != null:
-return internalExecuteFollow(_that);case _InternalExecuteFavorite() when internalExecuteFavorite != null:
-return internalExecuteFavorite(_that);case _:
+return favoriteVideo(_that);case _:
   return null;
 
 }
@@ -131,15 +122,12 @@ return internalExecuteFavorite(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int videoId,  VideoFeedType feedType)?  likeVideo,TResult Function( int userId,  VideoFeedType feedType)?  followUser,TResult Function( int videoId,  VideoFeedType feedType)?  favoriteVideo,TResult Function( int videoId,  bool isLike,  int likeCount)?  internalExecuteLike,TResult Function( int userId,  bool isFollow)?  internalExecuteFollow,TResult Function( int videoId,  bool isFavorite,  int favoriteCount)?  internalExecuteFavorite,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int videoId,  bool isLiked,  int likeCount)?  likeVideo,TResult Function( int userId,  bool isFollowing)?  followUser,TResult Function( int videoId,  bool isFavorited,  int favoriteCount)?  favoriteVideo,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LikeVideo() when likeVideo != null:
-return likeVideo(_that.videoId,_that.feedType);case _FollowUser() when followUser != null:
-return followUser(_that.userId,_that.feedType);case _FavoriteVideo() when favoriteVideo != null:
-return favoriteVideo(_that.videoId,_that.feedType);case _InternalExecuteLike() when internalExecuteLike != null:
-return internalExecuteLike(_that.videoId,_that.isLike,_that.likeCount);case _InternalExecuteFollow() when internalExecuteFollow != null:
-return internalExecuteFollow(_that.userId,_that.isFollow);case _InternalExecuteFavorite() when internalExecuteFavorite != null:
-return internalExecuteFavorite(_that.videoId,_that.isFavorite,_that.favoriteCount);case _:
+return likeVideo(_that.videoId,_that.isLiked,_that.likeCount);case _FollowUser() when followUser != null:
+return followUser(_that.userId,_that.isFollowing);case _FavoriteVideo() when favoriteVideo != null:
+return favoriteVideo(_that.videoId,_that.isFavorited,_that.favoriteCount);case _:
   return orElse();
 
 }
@@ -157,15 +145,12 @@ return internalExecuteFavorite(_that.videoId,_that.isFavorite,_that.favoriteCoun
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int videoId,  VideoFeedType feedType)  likeVideo,required TResult Function( int userId,  VideoFeedType feedType)  followUser,required TResult Function( int videoId,  VideoFeedType feedType)  favoriteVideo,required TResult Function( int videoId,  bool isLike,  int likeCount)  internalExecuteLike,required TResult Function( int userId,  bool isFollow)  internalExecuteFollow,required TResult Function( int videoId,  bool isFavorite,  int favoriteCount)  internalExecuteFavorite,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int videoId,  bool isLiked,  int likeCount)  likeVideo,required TResult Function( int userId,  bool isFollowing)  followUser,required TResult Function( int videoId,  bool isFavorited,  int favoriteCount)  favoriteVideo,}) {final _that = this;
 switch (_that) {
 case _LikeVideo():
-return likeVideo(_that.videoId,_that.feedType);case _FollowUser():
-return followUser(_that.userId,_that.feedType);case _FavoriteVideo():
-return favoriteVideo(_that.videoId,_that.feedType);case _InternalExecuteLike():
-return internalExecuteLike(_that.videoId,_that.isLike,_that.likeCount);case _InternalExecuteFollow():
-return internalExecuteFollow(_that.userId,_that.isFollow);case _InternalExecuteFavorite():
-return internalExecuteFavorite(_that.videoId,_that.isFavorite,_that.favoriteCount);}
+return likeVideo(_that.videoId,_that.isLiked,_that.likeCount);case _FollowUser():
+return followUser(_that.userId,_that.isFollowing);case _FavoriteVideo():
+return favoriteVideo(_that.videoId,_that.isFavorited,_that.favoriteCount);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -179,15 +164,12 @@ return internalExecuteFavorite(_that.videoId,_that.isFavorite,_that.favoriteCoun
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int videoId,  VideoFeedType feedType)?  likeVideo,TResult? Function( int userId,  VideoFeedType feedType)?  followUser,TResult? Function( int videoId,  VideoFeedType feedType)?  favoriteVideo,TResult? Function( int videoId,  bool isLike,  int likeCount)?  internalExecuteLike,TResult? Function( int userId,  bool isFollow)?  internalExecuteFollow,TResult? Function( int videoId,  bool isFavorite,  int favoriteCount)?  internalExecuteFavorite,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int videoId,  bool isLiked,  int likeCount)?  likeVideo,TResult? Function( int userId,  bool isFollowing)?  followUser,TResult? Function( int videoId,  bool isFavorited,  int favoriteCount)?  favoriteVideo,}) {final _that = this;
 switch (_that) {
 case _LikeVideo() when likeVideo != null:
-return likeVideo(_that.videoId,_that.feedType);case _FollowUser() when followUser != null:
-return followUser(_that.userId,_that.feedType);case _FavoriteVideo() when favoriteVideo != null:
-return favoriteVideo(_that.videoId,_that.feedType);case _InternalExecuteLike() when internalExecuteLike != null:
-return internalExecuteLike(_that.videoId,_that.isLike,_that.likeCount);case _InternalExecuteFollow() when internalExecuteFollow != null:
-return internalExecuteFollow(_that.userId,_that.isFollow);case _InternalExecuteFavorite() when internalExecuteFavorite != null:
-return internalExecuteFavorite(_that.videoId,_that.isFavorite,_that.favoriteCount);case _:
+return likeVideo(_that.videoId,_that.isLiked,_that.likeCount);case _FollowUser() when followUser != null:
+return followUser(_that.userId,_that.isFollowing);case _FavoriteVideo() when favoriteVideo != null:
+return favoriteVideo(_that.videoId,_that.isFavorited,_that.favoriteCount);case _:
   return null;
 
 }
@@ -199,11 +181,12 @@ return internalExecuteFavorite(_that.videoId,_that.isFavorite,_that.favoriteCoun
 
 
 class _LikeVideo implements VideoActionEvent {
-  const _LikeVideo(this.videoId, {required this.feedType});
+  const _LikeVideo(this.videoId, {required this.isLiked, required this.likeCount});
   
 
  final  int videoId;
- final  VideoFeedType feedType;
+ final  bool isLiked;
+ final  int likeCount;
 
 /// Create a copy of VideoActionEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -215,16 +198,16 @@ _$LikeVideoCopyWith<_LikeVideo> get copyWith => __$LikeVideoCopyWithImpl<_LikeVi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LikeVideo&&(identical(other.videoId, videoId) || other.videoId == videoId)&&(identical(other.feedType, feedType) || other.feedType == feedType));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LikeVideo&&(identical(other.videoId, videoId) || other.videoId == videoId)&&(identical(other.isLiked, isLiked) || other.isLiked == isLiked)&&(identical(other.likeCount, likeCount) || other.likeCount == likeCount));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,videoId,feedType);
+int get hashCode => Object.hash(runtimeType,videoId,isLiked,likeCount);
 
 @override
 String toString() {
-  return 'VideoActionEvent.likeVideo(videoId: $videoId, feedType: $feedType)';
+  return 'VideoActionEvent.likeVideo(videoId: $videoId, isLiked: $isLiked, likeCount: $likeCount)';
 }
 
 
@@ -235,7 +218,7 @@ abstract mixin class _$LikeVideoCopyWith<$Res> implements $VideoActionEventCopyW
   factory _$LikeVideoCopyWith(_LikeVideo value, $Res Function(_LikeVideo) _then) = __$LikeVideoCopyWithImpl;
 @useResult
 $Res call({
- int videoId, VideoFeedType feedType
+ int videoId, bool isLiked, int likeCount
 });
 
 
@@ -252,11 +235,12 @@ class __$LikeVideoCopyWithImpl<$Res>
 
 /// Create a copy of VideoActionEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? videoId = null,Object? feedType = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? videoId = null,Object? isLiked = null,Object? likeCount = null,}) {
   return _then(_LikeVideo(
 null == videoId ? _self.videoId : videoId // ignore: cast_nullable_to_non_nullable
-as int,feedType: null == feedType ? _self.feedType : feedType // ignore: cast_nullable_to_non_nullable
-as VideoFeedType,
+as int,isLiked: null == isLiked ? _self.isLiked : isLiked // ignore: cast_nullable_to_non_nullable
+as bool,likeCount: null == likeCount ? _self.likeCount : likeCount // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -267,11 +251,11 @@ as VideoFeedType,
 
 
 class _FollowUser implements VideoActionEvent {
-  const _FollowUser(this.userId, {required this.feedType});
+  const _FollowUser(this.userId, {required this.isFollowing});
   
 
  final  int userId;
- final  VideoFeedType feedType;
+ final  bool isFollowing;
 
 /// Create a copy of VideoActionEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -283,16 +267,16 @@ _$FollowUserCopyWith<_FollowUser> get copyWith => __$FollowUserCopyWithImpl<_Fol
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FollowUser&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.feedType, feedType) || other.feedType == feedType));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FollowUser&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.isFollowing, isFollowing) || other.isFollowing == isFollowing));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId,feedType);
+int get hashCode => Object.hash(runtimeType,userId,isFollowing);
 
 @override
 String toString() {
-  return 'VideoActionEvent.followUser(userId: $userId, feedType: $feedType)';
+  return 'VideoActionEvent.followUser(userId: $userId, isFollowing: $isFollowing)';
 }
 
 
@@ -303,7 +287,7 @@ abstract mixin class _$FollowUserCopyWith<$Res> implements $VideoActionEventCopy
   factory _$FollowUserCopyWith(_FollowUser value, $Res Function(_FollowUser) _then) = __$FollowUserCopyWithImpl;
 @useResult
 $Res call({
- int userId, VideoFeedType feedType
+ int userId, bool isFollowing
 });
 
 
@@ -320,11 +304,11 @@ class __$FollowUserCopyWithImpl<$Res>
 
 /// Create a copy of VideoActionEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? feedType = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? isFollowing = null,}) {
   return _then(_FollowUser(
 null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
-as int,feedType: null == feedType ? _self.feedType : feedType // ignore: cast_nullable_to_non_nullable
-as VideoFeedType,
+as int,isFollowing: null == isFollowing ? _self.isFollowing : isFollowing // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -335,11 +319,12 @@ as VideoFeedType,
 
 
 class _FavoriteVideo implements VideoActionEvent {
-  const _FavoriteVideo(this.videoId, {required this.feedType});
+  const _FavoriteVideo(this.videoId, {required this.isFavorited, required this.favoriteCount});
   
 
  final  int videoId;
- final  VideoFeedType feedType;
+ final  bool isFavorited;
+ final  int favoriteCount;
 
 /// Create a copy of VideoActionEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -351,16 +336,16 @@ _$FavoriteVideoCopyWith<_FavoriteVideo> get copyWith => __$FavoriteVideoCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FavoriteVideo&&(identical(other.videoId, videoId) || other.videoId == videoId)&&(identical(other.feedType, feedType) || other.feedType == feedType));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FavoriteVideo&&(identical(other.videoId, videoId) || other.videoId == videoId)&&(identical(other.isFavorited, isFavorited) || other.isFavorited == isFavorited)&&(identical(other.favoriteCount, favoriteCount) || other.favoriteCount == favoriteCount));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,videoId,feedType);
+int get hashCode => Object.hash(runtimeType,videoId,isFavorited,favoriteCount);
 
 @override
 String toString() {
-  return 'VideoActionEvent.favoriteVideo(videoId: $videoId, feedType: $feedType)';
+  return 'VideoActionEvent.favoriteVideo(videoId: $videoId, isFavorited: $isFavorited, favoriteCount: $favoriteCount)';
 }
 
 
@@ -371,7 +356,7 @@ abstract mixin class _$FavoriteVideoCopyWith<$Res> implements $VideoActionEventC
   factory _$FavoriteVideoCopyWith(_FavoriteVideo value, $Res Function(_FavoriteVideo) _then) = __$FavoriteVideoCopyWithImpl;
 @useResult
 $Res call({
- int videoId, VideoFeedType feedType
+ int videoId, bool isFavorited, int favoriteCount
 });
 
 
@@ -388,217 +373,10 @@ class __$FavoriteVideoCopyWithImpl<$Res>
 
 /// Create a copy of VideoActionEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? videoId = null,Object? feedType = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? videoId = null,Object? isFavorited = null,Object? favoriteCount = null,}) {
   return _then(_FavoriteVideo(
 null == videoId ? _self.videoId : videoId // ignore: cast_nullable_to_non_nullable
-as int,feedType: null == feedType ? _self.feedType : feedType // ignore: cast_nullable_to_non_nullable
-as VideoFeedType,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-@internal
-class _InternalExecuteLike implements VideoActionEvent {
-  const _InternalExecuteLike({required this.videoId, required this.isLike, required this.likeCount});
-  
-
- final  int videoId;
- final  bool isLike;
- final  int likeCount;
-
-/// Create a copy of VideoActionEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$InternalExecuteLikeCopyWith<_InternalExecuteLike> get copyWith => __$InternalExecuteLikeCopyWithImpl<_InternalExecuteLike>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InternalExecuteLike&&(identical(other.videoId, videoId) || other.videoId == videoId)&&(identical(other.isLike, isLike) || other.isLike == isLike)&&(identical(other.likeCount, likeCount) || other.likeCount == likeCount));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,videoId,isLike,likeCount);
-
-@override
-String toString() {
-  return 'VideoActionEvent.internalExecuteLike(videoId: $videoId, isLike: $isLike, likeCount: $likeCount)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$InternalExecuteLikeCopyWith<$Res> implements $VideoActionEventCopyWith<$Res> {
-  factory _$InternalExecuteLikeCopyWith(_InternalExecuteLike value, $Res Function(_InternalExecuteLike) _then) = __$InternalExecuteLikeCopyWithImpl;
-@useResult
-$Res call({
- int videoId, bool isLike, int likeCount
-});
-
-
-
-
-}
-/// @nodoc
-class __$InternalExecuteLikeCopyWithImpl<$Res>
-    implements _$InternalExecuteLikeCopyWith<$Res> {
-  __$InternalExecuteLikeCopyWithImpl(this._self, this._then);
-
-  final _InternalExecuteLike _self;
-  final $Res Function(_InternalExecuteLike) _then;
-
-/// Create a copy of VideoActionEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? videoId = null,Object? isLike = null,Object? likeCount = null,}) {
-  return _then(_InternalExecuteLike(
-videoId: null == videoId ? _self.videoId : videoId // ignore: cast_nullable_to_non_nullable
-as int,isLike: null == isLike ? _self.isLike : isLike // ignore: cast_nullable_to_non_nullable
-as bool,likeCount: null == likeCount ? _self.likeCount : likeCount // ignore: cast_nullable_to_non_nullable
-as int,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-@internal
-class _InternalExecuteFollow implements VideoActionEvent {
-  const _InternalExecuteFollow({required this.userId, required this.isFollow});
-  
-
- final  int userId;
- final  bool isFollow;
-
-/// Create a copy of VideoActionEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$InternalExecuteFollowCopyWith<_InternalExecuteFollow> get copyWith => __$InternalExecuteFollowCopyWithImpl<_InternalExecuteFollow>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InternalExecuteFollow&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.isFollow, isFollow) || other.isFollow == isFollow));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,userId,isFollow);
-
-@override
-String toString() {
-  return 'VideoActionEvent.internalExecuteFollow(userId: $userId, isFollow: $isFollow)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$InternalExecuteFollowCopyWith<$Res> implements $VideoActionEventCopyWith<$Res> {
-  factory _$InternalExecuteFollowCopyWith(_InternalExecuteFollow value, $Res Function(_InternalExecuteFollow) _then) = __$InternalExecuteFollowCopyWithImpl;
-@useResult
-$Res call({
- int userId, bool isFollow
-});
-
-
-
-
-}
-/// @nodoc
-class __$InternalExecuteFollowCopyWithImpl<$Res>
-    implements _$InternalExecuteFollowCopyWith<$Res> {
-  __$InternalExecuteFollowCopyWithImpl(this._self, this._then);
-
-  final _InternalExecuteFollow _self;
-  final $Res Function(_InternalExecuteFollow) _then;
-
-/// Create a copy of VideoActionEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? isFollow = null,}) {
-  return _then(_InternalExecuteFollow(
-userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
-as int,isFollow: null == isFollow ? _self.isFollow : isFollow // ignore: cast_nullable_to_non_nullable
-as bool,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-@internal
-class _InternalExecuteFavorite implements VideoActionEvent {
-  const _InternalExecuteFavorite({required this.videoId, required this.isFavorite, required this.favoriteCount});
-  
-
- final  int videoId;
- final  bool isFavorite;
- final  int favoriteCount;
-
-/// Create a copy of VideoActionEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$InternalExecuteFavoriteCopyWith<_InternalExecuteFavorite> get copyWith => __$InternalExecuteFavoriteCopyWithImpl<_InternalExecuteFavorite>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InternalExecuteFavorite&&(identical(other.videoId, videoId) || other.videoId == videoId)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite)&&(identical(other.favoriteCount, favoriteCount) || other.favoriteCount == favoriteCount));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,videoId,isFavorite,favoriteCount);
-
-@override
-String toString() {
-  return 'VideoActionEvent.internalExecuteFavorite(videoId: $videoId, isFavorite: $isFavorite, favoriteCount: $favoriteCount)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$InternalExecuteFavoriteCopyWith<$Res> implements $VideoActionEventCopyWith<$Res> {
-  factory _$InternalExecuteFavoriteCopyWith(_InternalExecuteFavorite value, $Res Function(_InternalExecuteFavorite) _then) = __$InternalExecuteFavoriteCopyWithImpl;
-@useResult
-$Res call({
- int videoId, bool isFavorite, int favoriteCount
-});
-
-
-
-
-}
-/// @nodoc
-class __$InternalExecuteFavoriteCopyWithImpl<$Res>
-    implements _$InternalExecuteFavoriteCopyWith<$Res> {
-  __$InternalExecuteFavoriteCopyWithImpl(this._self, this._then);
-
-  final _InternalExecuteFavorite _self;
-  final $Res Function(_InternalExecuteFavorite) _then;
-
-/// Create a copy of VideoActionEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? videoId = null,Object? isFavorite = null,Object? favoriteCount = null,}) {
-  return _then(_InternalExecuteFavorite(
-videoId: null == videoId ? _self.videoId : videoId // ignore: cast_nullable_to_non_nullable
-as int,isFavorite: null == isFavorite ? _self.isFavorite : isFavorite // ignore: cast_nullable_to_non_nullable
+as int,isFavorited: null == isFavorited ? _self.isFavorited : isFavorited // ignore: cast_nullable_to_non_nullable
 as bool,favoriteCount: null == favoriteCount ? _self.favoriteCount : favoriteCount // ignore: cast_nullable_to_non_nullable
 as int,
   ));

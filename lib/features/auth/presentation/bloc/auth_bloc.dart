@@ -86,9 +86,24 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         },
       );
     } else {
-      // 本地无缓存，直接设为未认证
-      emit(const AuthState.unauthenticated());
-      _disconnectSocketUseCase();
+      // 本地无缓存用户，但可能仍有有效 token，检查并尝试恢复
+      final isAuth = await _getCachedUserUseCase.repository.isAuthenticated().run();
+      if (isAuth) {
+        final remoteResult = await _getCurrentUserUseCase(NoParams()).run();
+        remoteResult.fold(
+          (failure) {
+            emit(const AuthState.unauthenticated());
+            _disconnectSocketUseCase();
+          },
+          (user) {
+            emit(AuthState.authenticated(user));
+            _connectSocketUseCase();
+          },
+        );
+      } else {
+        emit(const AuthState.unauthenticated());
+        _disconnectSocketUseCase();
+      }
     }
   }
 

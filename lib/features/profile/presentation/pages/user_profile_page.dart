@@ -38,6 +38,7 @@ class UserProfilePage extends StatelessWidget {
         ),
         BlocProvider<UserProfileMeVideoFeedBloc>(
           create: (context) => getIt<UserProfileMeVideoFeedBloc>()
+            ..feedType = VideoFeedType.me
             ..add(
               VideoFeedEvent.loadVideos(
                 refreshType: RefreshType.full,
@@ -47,10 +48,12 @@ class UserProfilePage extends StatelessWidget {
             ),
         ),
         BlocProvider<UserProfileFavoritesVideoFeedBloc>(
-          create: (context) => getIt<UserProfileFavoritesVideoFeedBloc>(),
+          create: (context) => getIt<UserProfileFavoritesVideoFeedBloc>()
+            ..feedType = VideoFeedType.favorites,
         ),
         BlocProvider<UserProfileLikesVideoFeedBloc>(
-          create: (context) => getIt<UserProfileLikesVideoFeedBloc>(),
+          create: (context) => getIt<UserProfileLikesVideoFeedBloc>()
+            ..feedType = VideoFeedType.likes,
         ),
       ],
       child: _UserProfileView(userId: userId),

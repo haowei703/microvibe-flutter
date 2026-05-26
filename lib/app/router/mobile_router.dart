@@ -17,7 +17,6 @@ import 'package:microvibe/features/portal/presentation/pages/portal_page.dart';
 import 'package:microvibe/features/message/presentation/pages/messages_page.dart';
 import 'package:microvibe/features/message/presentation/pages/chat_page.dart';
 import 'package:microvibe/features/message/presentation/pages/interactions_page.dart';
-import 'package:microvibe/features/video/presentation/bloc/video_action_signals.dart';
 import 'package:microvibe/features/video/presentation/bloc/video_feed_bloc.dart';
 import 'package:microvibe/features/video/presentation/pages/video_detail_feed_page.dart';
 import 'package:microvibe/features/profile/presentation/pages/profile_page.dart';
@@ -164,7 +163,6 @@ class MobileRouter {
           final extra = state.extra as Map<String, dynamic>;
           if (extra.containsKey('videoId')) {
             final bloc = getIt<VideoFeedBloc>()
-              ..feedType = VideoFeedType.detail
               ..add(
                 VideoFeedEvent.loadSingleVideo(
                   videoId: extra['videoId'] as int,

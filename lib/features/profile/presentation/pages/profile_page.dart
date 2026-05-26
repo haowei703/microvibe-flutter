@@ -74,6 +74,7 @@ class ProfilePage extends StatelessWidget {
             // 作品 tab 的 VideoFeedBloc
             BlocProvider<ProfileMeVideoFeedBloc>(
               create: (context) => getIt<ProfileMeVideoFeedBloc>()
+                ..feedType = VideoFeedType.me
                 ..add(
                   VideoFeedEvent.loadVideos(
                     refreshType: RefreshType.full,
@@ -84,11 +85,13 @@ class ProfilePage extends StatelessWidget {
             ),
             // 收藏 tab 的 VideoFeedBloc
             BlocProvider<ProfileFavoritesVideoFeedBloc>(
-              create: (context) => getIt<ProfileFavoritesVideoFeedBloc>(),
+              create: (context) => getIt<ProfileFavoritesVideoFeedBloc>()
+                ..feedType = VideoFeedType.favorites,
             ),
             // 喜欢 tab 的 VideoFeedBloc
             BlocProvider<ProfileLikesVideoFeedBloc>(
-              create: (context) => getIt<ProfileLikesVideoFeedBloc>(),
+              create: (context) => getIt<ProfileLikesVideoFeedBloc>()
+                ..feedType = VideoFeedType.likes,
             ),
           ],
           child: _ProfileView(userId: userId),

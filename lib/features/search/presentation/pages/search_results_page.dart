@@ -727,7 +727,6 @@ class _UserCardWithVideosState extends State<_UserCardWithVideos> {
                       return GestureDetector(
                         onTap: () {
                           final bloc = getIt<VideoFeedBloc>()
-                            ..feedType = VideoFeedType.detail
                             ..add(
                               VideoFeedEvent.loadVideos(
                                 refreshType: RefreshType.full,
@@ -1093,7 +1092,6 @@ class _BestMatchUserSection extends StatelessWidget {
                   return GestureDetector(
                     onTap: () {
                       final bloc = getIt<VideoFeedBloc>()
-                        ..feedType = VideoFeedType.detail
                         ..add(
                           VideoFeedEvent.loadVideos(
                             refreshType: RefreshType.full,
@@ -1264,7 +1262,6 @@ class _VideoGridCard extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         final bloc = getIt<VideoFeedBloc>()
-          ..feedType = VideoFeedType.detail
           ..add(
             VideoFeedEvent.loadVideos(
               refreshType: RefreshType.full,

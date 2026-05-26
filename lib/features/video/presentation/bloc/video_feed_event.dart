@@ -18,7 +18,4 @@ sealed class VideoFeedEvent with _$VideoFeedEvent {
 
   const factory VideoFeedEvent.videoActionFired(VideoActionSignal signal) =
       _VideoActionFired;
-
-  const factory VideoFeedEvent.initialStateRequest(VideoActionSignal signal) =
-      _InitialStateRequest;
 }

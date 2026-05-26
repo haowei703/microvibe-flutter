@@ -13,7 +13,6 @@ import 'package:microvibe/features/video/domain/usecases/get_my_videos_usecase.d
 import 'package:microvibe/features/interaction/domain/usecases/get_liked_videos_usecase.dart';
 import 'package:microvibe/features/interaction/domain/usecases/get_favorite_videos_usecase.dart';
 import 'package:microvibe/features/video/presentation/bloc/video_action_bus.dart';
-import 'package:collection/collection.dart';
 import 'package:microvibe/features/search/domain/usecases/search_videos_usecase.dart';
 import 'package:microvibe/features/search/domain/usecases/search_params.dart';
 import 'package:microvibe/features/video/domain/usecases/get_video_detail_usecase.dart';
@@ -40,10 +39,8 @@ class VideoFeedBloc
   final SearchVideosUseCase searchVideosUseCase;
   final GetVideoDetailUseCase getVideoDetailUseCase;
   final VideoActionBus videoActionBus;
-  StreamSubscription? _actionSubscription;
-
-  /// 当前 bloc 负责的 feed 类型，用于过滤 StateRequest，避免多实例重复响应
   VideoFeedType? feedType;
+  StreamSubscription? _actionSubscription;
 
   VideoFeedBloc({
     required this.getRecommendedVideos,
@@ -68,29 +65,15 @@ class VideoFeedBloc
     on<_LoadSingleVideo>(_onLoadSingleVideo);
     on<_LoadWithVideos>(_onLoadWithVideos);
     on<_VideoActionFired>(_onVideoActionFired);
-    on<_InitialStateRequest>(_onInitialStateRequest);
 
-    // 监听行为总线
+    // 监听行为总线：同步点赞/关注/收藏等状态变更
     _actionSubscription = videoActionBus.signals.listen((signal) {
       if (signal is LikeSignal ||
           signal is FollowSignal ||
           signal is FavoriteSignal ||
           signal is CommentCountChangedSignal) {
         add(VideoFeedEvent.videoActionFired(signal));
-      } else if (signal is LikeStateRequest ||
-          signal is FollowStateRequest ||
-          signal is FavoriteStateRequest) {
-        // 只响应与自己 feedType 匹配的 request，避免多实例重复回复
-        final requestFeedType = switch (signal) {
-          LikeStateRequest s => s.feedType,
-          FollowStateRequest s => s.feedType,
-          FavoriteStateRequest s => s.feedType,
-          _ => null,
-        };
-        if (requestFeedType != null && requestFeedType == feedType) {
-          add(VideoFeedEvent.initialStateRequest(signal));
-        }
-      } else if (signal is RefreshFeedSignal) {
+      } else if (signal is RefreshFeedSignal && signal.type == feedType) {
         add(
           VideoFeedEvent.loadVideos(
             refreshType: RefreshType.full,
@@ -290,46 +273,5 @@ class VideoFeedBloc
     }).toList();
 
     emit(state.copyWith(pages: updatedPages));
-  }
-
-  void _onInitialStateRequest(
-    _InitialStateRequest event,
-    Emitter<PagingState<int, VideoEntity>> emit,
-  ) {
-    final signal = event.signal;
-
-    if (signal is LikeStateRequest) {
-      final video = state.items?.firstWhereOrNull((v) => v.id == signal.id);
-      if (video != null) {
-        videoActionBus.fire(
-          LikeStateResponse(
-            videoId: video.id,
-            isLiked: video.isLiked,
-            likeCount: video.likeCount,
-          ),
-        );
-      }
-    } else if (signal is FollowStateRequest) {
-      final video = state.items?.firstWhereOrNull((v) => v.userId == signal.id);
-      if (video != null) {
-        videoActionBus.fire(
-          FollowStateResponse(
-            userId: video.userId,
-            isFollowing: video.isFollowing,
-          ),
-        );
-      }
-    } else if (signal is FavoriteStateRequest) {
-      final video = state.items?.firstWhereOrNull((v) => v.id == signal.id);
-      if (video != null) {
-        videoActionBus.fire(
-          FavoriteStateResponse(
-            videoId: video.id,
-            isFavorited: video.isFavorited,
-            favoriteCount: video.favoriteCount,
-          ),
-        );
-      }
-    }
   }
 }

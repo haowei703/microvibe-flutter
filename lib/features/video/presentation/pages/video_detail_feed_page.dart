@@ -4,7 +4,6 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:microvibe/core/di/injection.dart';
 import 'package:microvibe/features/video/domain/entities/video_entity.dart';
 import 'package:microvibe/features/video/presentation/bloc/video_action_bloc.dart';
-import 'package:microvibe/features/video/presentation/bloc/video_action_signals.dart';
 import 'package:microvibe/features/video/presentation/bloc/video_feed_bloc.dart';
 import 'package:microvibe/features/video/presentation/widgets/video_player_item.dart';
 import 'package:microvibe/shared/widgets/animations/loading_animation.dart';
@@ -62,11 +61,6 @@ class _VideoDetailFeedViewState extends State<_VideoDetailFeedView> {
 
   @override
   Widget build(BuildContext context) {
-    // 使用源 VideoFeedBloc 的 feedType（不硬编码 VideoFeedType.detail），
-    // 确保总线请求的 feedType 匹配，避免 VideoFeedBloc 过滤器丢弃请求
-    final sourceFeedType =
-        context.read<VideoFeedBloc>().feedType ?? VideoFeedType.recommended;
-
     return Scaffold(
       backgroundColor: Colors.black,
       extendBodyBehindAppBar: true,
@@ -109,7 +103,8 @@ class _VideoDetailFeedViewState extends State<_VideoDetailFeedView> {
                   context.read<VideoActionBloc>().add(
                     VideoActionEvent.likeVideo(
                       video.id,
-                      feedType: sourceFeedType,
+                      isLiked: video.isLiked,
+                      likeCount: video.likeCount,
                     ),
                   );
                 },
@@ -117,7 +112,7 @@ class _VideoDetailFeedViewState extends State<_VideoDetailFeedView> {
                   context.read<VideoActionBloc>().add(
                     VideoActionEvent.followUser(
                       video.userId,
-                      feedType: sourceFeedType,
+                      isFollowing: video.isFollowing,
                     ),
                   );
                 },
@@ -125,7 +120,8 @@ class _VideoDetailFeedViewState extends State<_VideoDetailFeedView> {
                   context.read<VideoActionBloc>().add(
                     VideoActionEvent.favoriteVideo(
                       video.id,
-                      feedType: sourceFeedType,
+                      isFavorited: video.isFavorited,
+                      favoriteCount: video.favoriteCount,
                     ),
                   );
                 },

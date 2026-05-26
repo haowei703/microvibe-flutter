@@ -6,7 +6,6 @@ import 'package:microvibe/app/router/route_paths.dart';
 import 'package:microvibe/app/theme/colors/app_colors.dart';
 import 'package:microvibe/core/di/injection.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:microvibe/features/video/presentation/bloc/video_action_signals.dart';
 import 'package:microvibe/features/video/presentation/bloc/video_feed_bloc.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:microvibe/features/profile/presentation/bloc/history_bloc.dart';
@@ -300,7 +299,6 @@ class _VideoHistoryTabState extends State<_VideoHistoryTab>
                                     [];
                                 if (videos.isEmpty) return;
                                 final bloc = getIt<VideoFeedBloc>()
-                                  ..feedType = VideoFeedType.detail
                                   ..add(
                                     VideoFeedEvent.loadWithVideos(
                                       videos: videos,
